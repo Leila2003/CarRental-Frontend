@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-body bg-slate-950 text-slate-100 antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* ── Inputs ── */
+  .input {
+    @apply w-full bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20
+           transition-all duration-200;
+  }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 active:bg-brand-700
+           text-white font-medium rounded-xl px-5 py-3 text-sm
+           transition-all duration-200 shadow-lg shadow-brand-500/20
+           flex items-center gap-2 justify-center disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 border border-slate-700
+           text-slate-300 font-medium rounded-xl px-5 py-3 text-sm
+           transition-all duration-200
+           flex items-center gap-2 justify-center;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-slate-800 text-slate-400 hover:text-slate-200
+           rounded-xl px-4 py-2 text-sm transition-all duration-200
+           flex items-center gap-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/20 hover:bg-red-600/30 border border-red-500/30
+           text-red-400 hover:text-red-300
+           font-medium rounded-xl px-5 py-3 text-sm
+           transition-all duration-200
+           flex items-center gap-2 justify-center;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-slate-900/80 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply card hover:border-slate-600 hover:bg-slate-900 transition-all duration-200 cursor-pointer;
+  }
+
+  /* ── Badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .badge-pending  { @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/20; }
+  .badge-approved { @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20; }
+  .badge-canceled { @apply badge bg-red-500/15 text-red-400 border border-red-500/20; }
+  .badge-available{ @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/20; }
+  .badge-booked   { @apply badge bg-purple-500/15 text-purple-400 border border-purple-500/20; }
+
+  /* ── Tables ── */
+  .table-wrapper {
+    @apply overflow-x-auto rounded-2xl border border-slate-800;
+  }
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  .table thead {
+    @apply bg-slate-800/60 text-slate-400 font-medium text-xs uppercase tracking-wider;
+  }
+  .table thead th {
+    @apply px-6 py-4;
+  }
+  .table tbody tr {
+    @apply border-t border-slate-800 hover:bg-slate-800/30 transition-colors;
+  }
+  .table tbody td {
+    @apply px-6 py-4 text-slate-300;
+  }
+
+  /* ── Stat card ── */
+  .stat-card {
+    @apply card flex items-start gap-4;
+  }
+  .stat-icon {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+  .page-title {
+    @apply text-2xl font-display font-semibold text-white;
+  }
+  .page-subtitle {
+    @apply text-slate-400 text-sm mt-0.5;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    @apply text-xs font-mono uppercase tracking-widest text-slate-500 mb-4;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-slate-900; }
+::-webkit-scrollbar-thumb { @apply bg-slate-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-600; }
+
+/* Animate children stagger */
+.stagger > * { animation: slideUp 0.4s ease both; }
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
